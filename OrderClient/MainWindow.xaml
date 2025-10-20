@@ -1,0 +1,98 @@
+﻿<Window
+    x:Class="OrderClient.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OrderClient"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    Title="Запись к тренеру"
+    Width="900"
+    Height="600"
+    mc:Ignorable="d">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="400" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="ФИО клиента:" />
+            <TextBox x:Name="ClientNameBox" Margin="0,5" />
+
+            <TextBlock Margin="0,10,0,0" Text="Телефон:" />
+            <xctk:MaskedTextBox
+                x:Name="ClientPhoneBox"
+                Margin="0,5"
+                Mask="+7 (000) 000-00-00" />
+            <Button
+                Name="Random"
+                Width="140"
+                Height="30"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Click="Random_Click"
+                Content="Рандом" />
+
+            <TextBlock Margin="0,10,0,0" Text="Тренер:" />
+            <ComboBox
+                x:Name="TrainerComboBox"
+                Margin="0,5"
+                DisplayMemberPath="FullName"
+                SelectionChanged="OnTrainerSelectionChanged" />
+
+            <TextBlock Margin="0,10,0,0" Text="Тип тренировки:" />
+            <ComboBox
+                x:Name="WorkoutComboBox"
+                Margin="0,5"
+                DisplayMemberPath="Name"
+                SelectionChanged="OnWorkoutSelectionChanged" />
+            <ScrollViewer>
+                <TextBlock
+                    x:Name="WorkoutDescriptionText"
+                    Height="60"
+                    FontStyle="Italic"
+                    Foreground="Gray"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Text=""
+                    TextWrapping="Wrap" />
+            </ScrollViewer>
+
+            <TextBlock Margin="0,10,0,0" Text="Количество тренировок:" />
+            <xctk:IntegerUpDown
+                x:Name="WorkoutCountBox"
+                Width="100"
+                Margin="0,5"
+                HorizontalAlignment="Left"
+                FontSize="14"
+                Minimum="1"
+                ValueChanged="WorkoutCountBox_ValueChanged"
+                Value="1" />
+
+            <TextBlock
+                x:Name="PriceText"
+                Margin="0,10"
+                FontSize="16"
+                Foreground="Green"
+                Text="" />
+
+            <Button
+                Margin="0,20"
+                Padding="10"
+                Click="OnOrderClick"
+                Content="Оформить заказ" />
+            <TextBlock
+                x:Name="StatusText"
+                Text=""
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border
+            Grid.Column="1"
+            Margin="20,0,0,0"
+            BorderBrush="Gray"
+            BorderThickness="1">
+            <Image x:Name="TrainerPhoto" Stretch="Uniform" />
+        </Border>
+    </Grid>
+</Window>
